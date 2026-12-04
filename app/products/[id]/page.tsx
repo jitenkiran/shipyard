@@ -1,9 +1,7 @@
-// app/products/[id]/page.tsx
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products } from "../../data/products";
 
-// Pre-build one static page per product at build time.
 export function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
 }
@@ -14,7 +12,6 @@ export default async function ProductPage({
   const { id } = await params;
   const product = getProduct(id);
 
-  // If the id in the URL matches no product, show the 404 page.
   if (!product) {
     notFound();
   }
@@ -27,7 +24,9 @@ export default async function ProductPage({
 
       <article className="detail">
         <div className="detail-art" style={{ background: product.accent }}>
-          <span className="detail-emoji" aria-hidden="true">{product.emoji}</span>
+          <span className="detail-emoji" aria-hidden="true">
+            {product.emoji}
+          </span>
         </div>
         <div className="detail-body">
           <span className="card-category">{product.category}</span>
